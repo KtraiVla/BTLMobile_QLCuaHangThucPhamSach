@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Ép ứng dụng luôn dùng Light Mode (nền trắng) -->
+    <style name="Base.Theme.CuaHangThucPhamSach" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Tùy chỉnh màu sắc cơ bản nếu cần -->
+        <item name="colorPrimary">#2E7D32</item>
+        <item name="android:windowBackground">@color/white</item>
+    </style>
+
+    <style name="Theme.CuaHangThucPhamSach" parent="Base.Theme.CuaHangThucPhamSach" />
+</resources>

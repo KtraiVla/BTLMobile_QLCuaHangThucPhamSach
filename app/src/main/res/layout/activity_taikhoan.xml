@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".taikhoan">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+
+            <!-- Header Background Gradient -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_header_account"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="30dp">
+
+                <!-- Avatar & Rank -->
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="40dp">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cvAvatarContainer"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        app:cardCornerRadius="50dp"
+                        app:cardElevation="0dp">
+
+                        <ImageView
+                            android:id="@+id/imgAvatar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_user"
+                            android:background="#FF3B30"
+                            android:padding="10dp"
+                            app:tint="@color/white" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvUserRank"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/cvAvatarContainer"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="-25dp"
+                        android:background="@drawable/bg_button_orange"
+                        android:paddingHorizontal="15dp"
+                        android:paddingVertical="5dp"
+                        android:text="Thành viên"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:text="Xin chào!"
+                    android:textColor="#666666"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tên người dùng"
+                    android:textColor="@color/black"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- Order Tracking Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardOrderTracking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="-20dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="#E8F5E9"
+                app:cardCornerRadius="25dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvTrackingStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ĐANG GIAO HÀNG"
+                                android:textColor="#2E7D32"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvTrackingTime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="~ 15 phút"
+                                android:textColor="@color/black"
+                                android:textSize="32sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvTrackingDesc"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Dự kiến đến lúc 12:45"
+                                android:textColor="#666666"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            app:cardBackgroundColor="#FFFFFF"
+                            app:cardCornerRadius="30dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:id="@+id/imgTrackingIcon"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_motorbike"
+                                app:tint="#2E7D32" />
+                        </androidx.cardview.widget.CardView>
+                    </RelativeLayout>
+
+                    <!-- Tracking Progress Bar -->
+                    <LinearLayout
+                        android:id="@+id/layoutTimeline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="25dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView android:id="@+id/ivTrackStep1" android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_donhang" app:tint="#FFFFFF" android:background="@drawable/bg_badge_green" android:padding="4dp" />
+                            <TextView android:id="@+id/tvTrackStep1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Đã đặt" android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <View android:id="@+id/lineTrack1" android:layout_width="0dp" android:layout_height="2dp" android:layout_weight="0.4" android:background="#2E7D32" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView android:id="@+id/ivTrackStep2" android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_dangcb" app:tint="#FFFFFF" android:background="@drawable/bg_badge_green" android:padding="4dp" />
+                            <TextView android:id="@+id/tvTrackStep2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Chuẩn bị" android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <View android:id="@+id/lineTrack2" android:layout_width="0dp" android:layout_height="2dp" android:layout_weight="0.4" android:background="#2E7D32" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView android:id="@+id/ivTrackStep3" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_motorbike" app:tint="#FFFFFF" android:background="@drawable/bg_badge_green" android:padding="6dp" />
+                            <TextView android:id="@+id/tvTrackStep3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Đang giao" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <View android:id="@+id/lineTrack3" android:layout_width="0dp" android:layout_height="2dp" android:layout_weight="0.4" android:background="#DDDDDD" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/ivTrackStep4"
+                                android:layout_width="26dp"
+                                android:layout_height="23dp"
+                                android:background="@drawable/bg_badge_green"
+                                android:backgroundTint="#EEEEEE"
+                                android:padding="4dp"
+                                android:src="@drawable/ic_giaothanhcong"
+                                app:tint="#999999" />
+                            <TextView android:id="@+id/tvTrackStep4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Đã nhận" android:textColor="#999999" android:textSize="10sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Points & Vouchers -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:paddingHorizontal="16dp" android:weightSum="2">
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" app:cardBackgroundColor="#E8F5E9" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:background="#FFFFFF" android:padding="6dp" android:src="@drawable/ic_star" app:tint="#2E7D32" />
+                        <TextView android:id="@+id/tvPointsValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="0" android:textColor="#2E7D32" android:textSize="22sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Điểm tích lũy" android:textColor="#2E7D32" android:textSize="12sp" />
+                    </LinearLayout></androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" app:cardBackgroundColor="#FDF5E6" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:background="#FFFFFF" android:padding="6dp" android:src="@drawable/ic_giaothanhcong" app:tint="#E65100" />
+                        <TextView android:id="@+id/tvOrdersValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="00" android:textColor="#E65100" android:textSize="22sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đơn đã mua" android:textColor="#E65100" android:textSize="12sp" />
+                    </LinearLayout></androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- Quick Actions -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:paddingHorizontal="16dp">
+                <LinearLayout android:id="@+id/btnDonHangAction" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/bg_icon_grey" android:padding="12dp" android:src="@drawable/ic_donhang" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Đơn hàng" android:textColor="@color/black" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnYeuThichAction" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/bg_icon_grey" android:padding="12dp" android:src="@drawable/ic_yeuthich" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Yêu thích" android:textColor="@color/black" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnDiaChiAction" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/bg_icon_grey" android:padding="12dp" android:src="@drawable/ic_vitri" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Địa chỉ" android:textColor="@color/black" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/btnHoTroAction" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                    <ImageView android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/bg_icon_grey" android:padding="12dp" android:src="@drawable/ic_hotro" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Hỗ trợ" android:textColor="@color/black" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:paddingHorizontal="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lịch sử đơn hàng" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/btnXemTatCaDonHang" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="Xem tất cả" android:textColor="#2E7D32" android:textStyle="bold" />
+            </RelativeLayout>
+
+            <!-- Lịch sử đơn hàng mới nhất -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardRecentOrder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <androidx.cardview.widget.CardView android:layout_width="60dp" android:layout_height="60dp" app:cardCornerRadius="12dp" app:cardElevation="0dp">
+                            <ImageView android:id="@+id/imgHistoryItem" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/dautay" />
+                        </androidx.cardview.widget.CardView>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="72dp" android:orientation="vertical">
+                            <TextView android:id="@+id/tvHistoryOrderId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="#CF-1234" android:textColor="@color/black" android:textStyle="bold" />
+                            <TextView android:id="@+id/tvHistoryItemName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Dâu tây Đà Lạt..." android:textColor="#666666" android:textSize="13sp" />
+                            <TextView android:id="@+id/tvHistoryOrderInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="24/05/2024 • 150.000đ" android:textColor="#666666" android:textSize="12sp" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/tvHistoryStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:background="@drawable/bg_badge_green" android:backgroundTint="#E8F5E9" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="HOÀN THÀNH" android:textColor="#2E7D32" android:textSize="10sp" android:textStyle="bold" />
+                    </RelativeLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="30dp"
+                android:background="@drawable/bg_button_white_border"
+                android:text="Đăng xuất"
+                android:textAllCaps="false"
+                android:textColor="#FF3B30"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="#FFFFFF"
+        android:elevation="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/btnHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_home" app:tint="#999999" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Trang chủ" android:textColor="#999999" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnProducts"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_leaf_512px" app:tint="#999999" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sản phẩm" android:textColor="#999999" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnCart"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_shopping_bag" app:tint="#999999" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Giỏ hàng" android:textColor="#999999" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnAccount"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_user" app:tint="#2E7D32" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tài khoản" android:textColor="#2E7D32" android:textSize="10sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

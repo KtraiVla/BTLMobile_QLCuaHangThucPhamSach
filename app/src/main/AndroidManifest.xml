@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CuaHangThucPhamSach">
+        <activity
+            android:name=".DiaChiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".admin_chitiet_nhaphang"
+            android:exported="false" />
+        <activity
+            android:name=".admin_tao_don_nhaphang"
+            android:exported="false" />
+        <activity
+            android:name=".admin_quanly_nhaphang"
+            android:exported="false" />
+        <activity
+            android:name=".admin_capnhat_danhmuc"
+            android:exported="false" />
+        <activity
+            android:name=".admin_them_danhmuc"
+            android:exported="false" />
+        <activity
+            android:name=".admin_them_sanpham"
+            android:exported="false" />
+        <activity
+            android:name=".admin_quanly_danhmuc"
+            android:exported="false" />
+        <activity
+            android:name=".admin_capnhat_sanpham"
+            android:exported="false" />
+        <activity
+            android:name=".admin_quanly_nguoidung"
+            android:exported="false" />
+        <activity
+            android:name=".admin_quanly_tonkho"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".admin_quanly_donhang"
+            android:exported="false" />
+        <activity
+            android:name=".donhang"
+            android:exported="false" />
+        <activity
+            android:name=".giohang"
+            android:exported="false" />
+        <activity
+            android:name=".sanpham"
+            android:exported="false" />
+        <activity
+            android:name=".chitietsanpham"
+            android:exported="false" />
+        <activity
+            android:name=".taotaikhoan"
+            android:exported="false" />
+        <activity
+            android:name=".admin_dashboard"
+            android:exported="false" />
+        <activity
+            android:name=".dangnhap"
+            android:exported="false" />
+        <activity
+            android:name=".taikhoan"
+            android:exported="false" />
+        <activity
+            android:name=".ChiTietDonHangActivity"
+            android:exported="false" />
+        <activity
+            android:name=".trangchu"
+            android:exported="false">
+        </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>

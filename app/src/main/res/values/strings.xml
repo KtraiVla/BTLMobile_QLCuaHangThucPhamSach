@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Cửa hàng thực phẩm sạch</string>
+    <string name="the_greenhouse">The Greenhouse</string>
+    <string name="welcome_back">Chào mừng trở lại</string>
+    <string name="login_subtitle">Đăng nhập để tiếp tục hành trình sống xanh</string>
+    <string name="email_hint">Địa chỉ Email</string>
+    <string name="password_hint">Mật khẩu</string>
+    <string name="remember_me">Ghi nhớ đăng nhập</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="login_button">Đăng nhập</string>
+    <string name="or_text">HOẶC</string>
+    <string name="continue_with_google">Tiếp tục với Google</string>
+    <string name="continue_with_apple">Tiếp tục với Apple</string>
+    <string name="no_account">Bạn chưa có tài khoản? </string>
+    <string name="sign_up">Đăng ký</string>
+</resources>

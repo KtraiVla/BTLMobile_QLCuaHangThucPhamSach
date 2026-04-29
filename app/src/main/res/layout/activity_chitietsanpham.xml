@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".chitietsanpham">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomActionBar"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/imgProduct"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/raucuqua"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:background="@drawable/bg_overlay_gradient"
+                    android:rotation="180"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Nút Back -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btnBack"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_margin="16dp"
+                    app:cardBackgroundColor="#CCFFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@android:drawable/ic_menu_revert"
+                        app:tint="@color/black" />
+                </androidx.cardview.widget.CardView>
+
+                <!-- Nút Tim -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btnHeart"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_margin="16dp"
+                    app:cardBackgroundColor="#CCFFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@android:drawable/btn_star_big_on"
+                        app:tint="#D35400" />
+                </androidx.cardview.widget.CardView>
+
+                <!-- Nút Share -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="12dp"
+                    app:cardBackgroundColor="#CCFFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintEnd_toStartOf="@id/btnHeart"
+                    app:layout_constraintTop_toTopOf="@id/btnHeart">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@android:drawable/ic_menu_share"
+                        app:tint="@color/black" />
+                </androidx.cardview.widget.CardView>
+
+                <!-- Thông tin chính -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cvMainInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="16dp"
+                    app:cardCornerRadius="32dp"
+                    app:cardElevation="4dp"
+                    app:layout_constraintTop_toBottomOf="@id/imgProduct">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:id="@+id/txtBadgeDetail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_badge_green"
+                                android:paddingHorizontal="12dp"
+                                android:paddingVertical="4dp"
+                                android:text="VietGAP"
+                                android:textColor="#2E7D32"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentEnd="true"
+                                android:gravity="center_vertical">
+                                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@android:drawable/star_on" app:tint="#FF9800" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="4.8" android:textColor="@color/black" android:textStyle="bold" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="(120 đánh giá)" android:textColor="#9E9E9E" android:textSize="12sp" />
+                            </LinearLayout>
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/txtProductNameDetail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="Cà chua hữu cơ 500g"
+                            android:textColor="@color/black"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/txtProductPriceDetail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="35.000đ"
+                                android:textColor="#D35400"
+                                android:textSize="28sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/txtProductOldPriceDetail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="45.000đ"
+                                android:textColor="#9E9E9E"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <!-- Chip Tags -->
+                        <com.google.android.material.chip.ChipGroup
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:chipSpacingHorizontal="8dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_feature_tag" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:text="✔ Sạch mỗi ngày" android:textColor="#616161" android:textSize="12sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_feature_tag" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:text="⚡ Giao nhanh" android:textColor="#616161" android:textSize="12sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_feature_tag" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:text="🍃 Nguồn gốc rõ ràng" android:textColor="#616161" android:textSize="12sp" />
+                        </com.google.android.material.chip.ChipGroup>
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="24dp" android:layout_marginBottom="24dp" android:background="#EEEEEE" />
+
+                        <!-- Bộ chọn số lượng -->
+                        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:text="Chọn số lượng" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" />
+
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:background="@drawable/bg_input" android:backgroundTint="#F2F2F2" android:gravity="center_vertical" android:orientation="horizontal" android:padding="2dp">
+
+                                <!-- Nút Minus (-) -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/btnMinus"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    app:cardBackgroundColor="#FFFFFF"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:padding="10dp"
+                                        android:src="@drawable/ic_minus"
+                                        app:tint="#333333" />
+                                </androidx.cardview.widget.CardView>
+
+                                <TextView
+                                    android:id="@+id/txtQuantity"
+                                    android:layout_width="40dp"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="1"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <!-- Nút Plus (+) -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/btnPlus"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    app:cardBackgroundColor="#2E7D32"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="0dp">
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:padding="10dp"
+                                        android:src="@drawable/ic_plus"
+                                        app:tint="@color/white" />
+                                </androidx.cardview.widget.CardView>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Khối Nông trại -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                app:cardBackgroundColor="#F9F9F9"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp">
+                <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+                    <androidx.cardview.widget.CardView android:id="@+id/cvFarm" android:layout_width="60dp" android:layout_height="60dp" app:cardCornerRadius="15dp" app:cardElevation="0dp"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/nongtrai" /></androidx.cardview.widget.CardView>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@id/cvFarm" android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/txtFarmNameDetail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Nông trại Xanh, Đà Lạt"
+                            android:textColor="@color/black"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Ngày thu hoạch: Hôm nay" android:textColor="#2E7D32" android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <androidx.cardview.widget.CardView android:layout_width="40dp" android:layout_height="40dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" app:cardCornerRadius="10dp" app:cardElevation="0dp"><ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_camera" app:tint="@color/black" /></androidx.cardview.widget.CardView>
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Mô tả -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:paddingBottom="32dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mô tả sản phẩm" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/txtProductDescDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineHeight="24sp"
+                    android:text="Cà chua hữu cơ được trồng tại các nông trại đạt chuẩn VietGAP tại Đà Lạt. Quy trình canh tác không sử dụng phân bón hóa học và thuốc trừ sâu tổng hợp. Cà chua có vị ngọt thanh, mọng nước và giàu Vitamin C, Lycopene tốt cho sức khỏe tim mạch."
+                    android:textColor="#616161"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Action Bar -->
+    <LinearLayout
+        android:id="@+id/bottomActionBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="16dp"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnBuyNow"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_green"
+            android:text="Mua ngay"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnAddToCartDetail"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1.2"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_button_orange"
+            android:text="Thêm vào giỏ"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
